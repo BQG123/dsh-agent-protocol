@@ -69,7 +69,7 @@ test('assumption line stays defined when the task line is off', () => {
 test('task line is written once per task and the skill line does not depend on it', () => {
   assert.match(buildText({ taskLineEveryTurn: false }), /每项任务只写一次/)
   assert.match(buildText(), /每条用户消息后的第一条回复/)
-  assert.match(buildText({ taskLine: false }), /单列一行「【技能】/)
+  assert.match(buildText({ taskLine: false }), /「【技能】<名称>/)
   assert.match(buildText({ language: 'en' }), /[Task · cont.]/)
   assert.doesNotMatch(buildText({ skillDisclosure: false }), /【技能】</)
 })
@@ -348,8 +348,16 @@ test('task line variant follows taskLineEveryTurn', () => {
 test('skill disclosure toggles the announce and summary rules', () => {
   const on = buildText({ preset: 'standard' })
   assert.match(on, /【技能】<名称>/)
+  assert.match(on, /【技能·用】/)
   assert.match(on, /未使用技能/)
   const off = buildText({ preset: 'standard', skillDisclosure: false })
   assert.doesNotMatch(off, /【技能】<名称>/)
   assert.doesNotMatch(off, /未使用技能/)
+})
+
+test('skill chaining is required only when the switch is on', () => {
+  assert.match(buildText({ preset: 'standard' }), /【技能链】/)
+  assert.doesNotMatch(buildText({ preset: 'standard', skillChain: false }), /【技能链】/)
+  assert.doesNotMatch(buildText({ preset: 'lite' }), /【技能链】/)
+  assert.match(buildText({ preset: 'lite', skillChain: true }), /【技能链】/)
 })

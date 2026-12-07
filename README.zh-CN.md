@@ -75,6 +75,7 @@
 | `strictMode` | 跟随档位 | 严格模式 |
 | `skillRouting` | 跟随档位 | 能力路由 |
 | `skillDisclosure` | 跟随档位 | 调用技能后声明，交付时汇总 |
+| `skillChain` | 跟随档位 | 跨 ≥2 个能力域时必须串联多个技能 |
 | `clarify` | 跟随档位 | 先问后做 |
 | `researchClarify` | 跟随档位 | 科研任务开工前确认（需 `clarify` 开启） |
 | `teamPolicy` | 跟随档位 | 仅复杂任务建队 |

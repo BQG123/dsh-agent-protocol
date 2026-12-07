@@ -25,6 +25,8 @@ written on every message, and skill usage is disclosed.
   compaction the turn is treated as a new task.
 - **Skill disclosure** (`skillDisclosure`): every skill call is announced in the reply,
   and delivery lists all skills used with their purpose.
+- **Skill chaining** (`skillChain`): a task that spans two or more capability domains must
+  load every required skill and print a `[Skill chain]` line before acting.
 
 ### Changed
 

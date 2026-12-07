@@ -67,11 +67,11 @@ test('assumption line stays defined when the task line is off', () => {
 })
 
 test('task line is written once per task and the skill line does not depend on it', () => {
-  assert.match(buildText(), /每项任务只写一次/)
-  assert.match(buildText(), /最后交付结果的回复/)
+  assert.match(buildText({ taskLineEveryTurn: false }), /每项任务只写一次/)
+  assert.match(buildText(), /每条用户消息后的第一条回复/)
   assert.match(buildText({ taskLine: false }), /单列一行「【技能】/)
-  assert.match(buildText({ language: 'en' }), /the final delivery/)
-  assert.doesNotMatch(buildText({ skillRouting: false }), /【技能】</)
+  assert.match(buildText({ language: 'en' }), /[Task · cont.]/)
+  assert.doesNotMatch(buildText({ skillDisclosure: false }), /【技能】</)
 })
 
 test('strict mode is its own section and does not depend on refine', () => {
@@ -193,7 +193,7 @@ test('apply registers exactly one section, through ctx.effect when available', (
 test('section text can be overridden per section and restored', () => {
   const custom = buildText({ sectionText: { clarify: '- 只问一次。\n- 用 {{x}} 也不会炸', intro: '自定义开场。' } })
   assert.match(custom, /\n\n自定义开场。\n\n## 1\./)
-  assert.match(custom, /## 5\. 先问后做\n- 只问一次。\n- 用 \{ \{x\} \} 也不会炸\n\n## 6\./)
+  assert.match(custom, /## 6\. 先问后做\n- 只问一次。\n- 用 \{ \{x\} \} 也不会炸\n\n## 7\./)
   assert.doesNotMatch(custom, /提问前先看对话历史/)
   assert.equal(buildText({ sectionText: { clarify: '   ', nonsense: 'x' } }), buildText())
 
@@ -231,8 +231,8 @@ test('the store round-trips and treats a missing or broken file as empty', () =>
   } finally {
     cleanup()
   }
-  assert.match(overridesPath({ DSH_HOME: '/tmp/x' }), /^\/tmp\/x\/agent-protocol\/overrides\.json$/)
-  assert.match(overridesPath({ DSH_HOME: '  ' }), /\.dsh\/agent-protocol\/overrides\.json$/)
+  assert.equal(overridesPath({ DSH_HOME: '/tmp/x' }), join('/tmp/x', 'agent-protocol', 'overrides.json'))
+  assert.ok(overridesPath({ DSH_HOME: '  ' }).endsWith(join('.dsh', 'agent-protocol', 'overrides.json')))
 })
 
 test('routes preview a draft without saving, then save and reset swap the live text', async () => {
@@ -281,7 +281,7 @@ test('describeState reports the base layer separately from the effective options
   assert.equal(state.base.preset, 'strict')
   assert.equal(state.options.preset, 'lite')
   assert.equal(state.intro.overridden, false)
-  assert.equal(state.sections.length, 8)
+  assert.equal(state.sections.length, 9)
 })
 
 test('the client bundle is declared and parses', async () => {
@@ -325,4 +325,31 @@ test('bundle patch and READMEs document every config key', () => {
   }
   const patch = read('../cordis.patch.yml')
   for (const key of ['language', 'preset', 'sectionOrder']) assert.match(patch, new RegExp(`^\\s+${key}:`, 'm'))
+})
+test('confirmation gate respects the character threshold', () => {
+  const text = buildText({ preset: 'standard' })
+  assert.match(text, /## \d+\. 任务确认/)
+  assert.match(text, /超过 10 个字/)
+  assert.doesNotMatch(buildText({ preset: 'standard', confirmGate: false }), /任务确认/)
+  assert.match(buildText({ preset: 'standard', confirmMinChars: 25 }), /超过 25 个字/)
+  assert.match(buildText({ preset: 'standard', confirmMinChars: 0 }), /超过 0 个字/)
+  assert.equal(resolveOptions({ confirmMinChars: -3 }).confirmMinChars, 0)
+  assert.equal(resolveOptions({ confirmMinChars: 9999 }).confirmMinChars, 500)
+  assert.equal(resolveOptions({ confirmMinChars: 'x' }).confirmMinChars, 10)
+  assert.equal(resolveOptions({ confirmMinChars: '12' }).confirmMinChars, 12)
+})
+
+test('task line variant follows taskLineEveryTurn', () => {
+  assert.match(buildText({ preset: 'standard' }), /每条用户消息后的第一条回复/)
+  assert.match(buildText({ preset: 'standard', taskLineEveryTurn: false }), /每项任务只写一次/)
+  assert.match(buildText({ preset: 'lite', taskLine: true }), /每项任务只写一次/)
+})
+
+test('skill disclosure toggles the announce and summary rules', () => {
+  const on = buildText({ preset: 'standard' })
+  assert.match(on, /【技能】<名称>/)
+  assert.match(on, /未使用技能/)
+  const off = buildText({ preset: 'standard', skillDisclosure: false })
+  assert.doesNotMatch(off, /【技能】<名称>/)
+  assert.doesNotMatch(off, /未使用技能/)
 })

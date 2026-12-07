@@ -247,6 +247,18 @@ window.__ModuleLoader__.load({ id: "dsh-agent-protocol", factory: (require) => {
 	outline: none;
 }
 .dap-textarea:focus { border-color: var(--dsw-alias-button-primary-fill, #2563eb); }
+.dap-input {
+	box-sizing: border-box;
+	width: 120px;
+	background: var(--dsw-alias-bg-base, transparent);
+	color: var(--dsw-alias-label-primary);
+	border: 1px solid var(--dsw-alias-border-l2);
+	border-radius: 6px;
+	padding: 6px 10px;
+	font-size: 12px;
+	outline: none;
+}
+.dap-input:focus { border-color: var(--dsw-alias-button-primary-fill, #2563eb); }
 .dap-sec-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .dap-count { color: var(--dsw-alias-label-secondary); font-size: 11px; font-variant-numeric: tabular-nums; margin-left: auto; }
 .dap-preview {
@@ -322,12 +334,20 @@ window.__ModuleLoader__.load({ id: "dsh-agent-protocol", factory: (require) => {
 		needsClarify: "需先开启“先问后做”",
 		sw_taskLine: "任务行",
 		sw_taskLine_desc: "新任务的第一条回复首行写【任务】；追问和后续回复不写。",
+		sw_taskLineEveryTurn: "每条消息都写任务行",
+		sw_taskLineEveryTurn_desc: "每条用户消息后的首条回复都写【任务】，续聊写【任务·续】。",
 		sw_refine: "一次精炼",
 		sw_refine_desc: "把口语压成一句任务陈述并以它为执行指令，不反复改写。",
+		sw_confirmGate: "任务确认",
+		sw_confirmGate_desc: "超过阈值的消息先把精炼结果交用户确认，确认前不执行。",
+		fieldConfirmMinChars: "确认阈值（字）",
+		confirmMinCharsHint: "用户消息超过该字数先请求确认；0 表示所有消息都确认。",
 		sw_strictMode: "严格模式",
 		sw_strictMode_desc: "复杂或高风险任务列约束清单与验收标准，交付时逐条对照。",
 		sw_skillRouting: "能力路由",
 		sw_skillRouting_desc: "按能力语义匹配技能与工具，命中先加载再执行。",
+		sw_skillDisclosure: "技能声明",
+		sw_skillDisclosure_desc: "调用技能后声明技能名与用途，交付时汇总本次用到的技能。",
 		sw_clarify: "先问后做",
 		sw_clarify_desc: "只在真正有歧义时提问：一次问完、最多 3 个、带推荐项，已答过的不再问。",
 		sw_researchClarify: "科研确认",
@@ -399,12 +419,20 @@ window.__ModuleLoader__.load({ id: "dsh-agent-protocol", factory: (require) => {
 		needsClarify: "Requires “Ask before acting”",
 		sw_taskLine: "Task line",
 		sw_taskLine_desc: "First reply to a new task starts with [Task]; follow-ups do not.",
+		sw_taskLineEveryTurn: "Task line on every message",
+		sw_taskLineEveryTurn_desc: "Every reply starts with [Task]; follow-ups use [Task · cont.].",
 		sw_refine: "Refine once",
 		sw_refine_desc: "Compress the request into one task statement and execute on it, without rewriting.",
+		sw_confirmGate: "Task confirmation",
+		sw_confirmGate_desc: "Messages over the threshold are refined and confirmed before executing.",
+		fieldConfirmMinChars: "Confirmation threshold (chars)",
+		confirmMinCharsHint: "Messages longer than this are confirmed first; 0 confirms every message.",
 		sw_strictMode: "Strict mode",
 		sw_strictMode_desc: "Complex or risky work lists constraints with acceptance criteria and checks them on delivery.",
 		sw_skillRouting: "Capability routing",
 		sw_skillRouting_desc: "Match skills and tools by capability and load them before acting.",
+		sw_skillDisclosure: "Skill disclosure",
+		sw_skillDisclosure_desc: "Announce the skill used and summarize every skill on delivery.",
 		sw_clarify: "Ask before acting",
 		sw_clarify_desc: "Ask only on real ambiguity: once, at most 3 questions, with a recommendation, never repeating.",
 		sw_researchClarify: "Research confirmation",
@@ -725,6 +753,21 @@ window.__ModuleLoader__.load({ id: "dsh-agent-protocol", factory: (require) => {
 							onChange: (key) => store.edit((draft) => { draft.language = key; }),
 						}),
 						h("span", { className: "dap-hint" }, t("languageHint"))
+					),
+					h("div", { className: "dap-field" },
+						h("span", { className: "dap-field-label" }, t("fieldConfirmMinChars")),
+						h("input", {
+							type: "number",
+							className: "dap-input",
+							min: 0,
+							max: 500,
+							value: view.options.confirmMinChars,
+							onChange: (event) => {
+								const raw = event.target.value;
+								store.edit((draft) => { draft.confirmMinChars = raw === "" ? 0 : Number(raw); });
+							},
+						}),
+						h("span", { className: "dap-hint" }, t("confirmMinCharsHint"))
 					)
 				),
 

@@ -6,6 +6,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-07
+
+Behaviour change: long messages are now confirmed before work starts, the task line is
+written on every message, and skill usage is disclosed.
+
+### Added
+
+- **Task confirmation gate** (`confirmGate`, default on for standard/strict): any user
+  message longer than `confirmMinChars` characters is refined, shown to the user, and
+  only executed after they confirm. Answering "no" triggers 1–3 focused questions, the
+  statement is rewritten from the answers, and confirmation is requested again (at most
+  two rounds).
+- **`confirmMinChars`** numeric setting, default 10, editable on the plugin page
+  (0 confirms every message, capped at 500).
+- **Task line on every message** (`taskLineEveryTurn`): follow-ups write
+  `【任务·续】` / `[Task · cont.]` instead of omitting the line; after context
+  compaction the turn is treated as a new task.
+- **Skill disclosure** (`skillDisclosure`): every skill call is announced in the reply,
+  and delivery lists all skills used with their purpose.
+
+### Changed
+
+- New `confirm` protocol section, rendered between "refine" and "strict mode".
+- `lite` preset keeps confirmation and per-task task lines off; `standard` and
+  `strict` enable all three new switches.
+
 ## [0.2.0] - 2026-11-22
 
 Behaviour change: the injected text is different for every existing install. The
@@ -78,6 +104,7 @@ goal of this release is less friction — fewer forced questions, less visible c
 - Marketplace metadata (`locale/zh.json`, `locale/en.json`), icon and preview assets.
 - Documentation: `README.md`, `README.zh-CN.md`, `docs/DETAIL.md`, `docs/DETAIL.zh.md`.
 
-[Unreleased]: https://github.com/BQG123/dsh-agent-protocol/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/BQG123/dsh-agent-protocol/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/BQG123/dsh-agent-protocol/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/BQG123/dsh-agent-protocol/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/BQG123/dsh-agent-protocol/releases/tag/v0.1.0

@@ -23,6 +23,7 @@ one off and the rest renumber.
 |---------|--------|--------|
 | Visibility | `taskLine` | The **first** reply to a new task starts with a `[Task]` line; follow-ups, later replies and short answers do not. Unconfirmed premises go on an `[Assumption]` line (always on) |
 | Refine once | `refine` | Colloquial requests are compressed into one task statement that becomes the execution instruction — no second rewrite |
+| Task confirmation | `confirmGate` | User messages longer than `confirmMinChars` are refined, shown to the user, and executed only after confirmation; "no" triggers 1–3 questions and a rewrite (max 2 rounds) |
 | Strict mode | `strictMode` | ≥3 constraints, ≥2 subsystems or about ≥5 files, irreversible work, >10 min, or an explicit "be rigorous" → constraint list + per-item acceptance. No list when not triggered |
 | Capability routing | `skillRouting` | Requests are matched semantically against available skills and tools, loaded before acting, chained when useful |
 | Ask before acting | `clarify` | Five triggers; all questions at once, at most 3, with options and a recommendation. Never ask what can be looked up, what is reversible and cheap, or after "just do it". Subagents and background runs do not ask — they proceed on `[Assumption]`s |
@@ -76,11 +77,15 @@ profile patch) and is the base layer under the settings page; changing it takes 
 | `preset` | `standard` | Preset, see below |
 | `sectionOrder` | `150` | Position of the section in the system prompt (any finite number) |
 | `extraRules` | `[]` | Additional rules, an array of strings |
-| `sectionText` | `{}` | Per-section body overrides, keyed by `intro`, `visibility`, `refine`, `strict`, `routes`, `clarify`, `team`, `safety`, `check` |
+| `sectionText` | `{}` | Per-section body overrides, keyed by `intro`, `visibility`, `refine`, `confirm`, `strict`, `routes`, `clarify`, `team`, `safety`, `check` |
 | `taskLine` | preset | `[Task]` line on the first reply |
+| `taskLineEveryTurn` | preset | `[Task]` on every message; follow-ups use `[Task · cont.]` |
 | `refine` | preset | One-pass request refinement |
+| `confirmGate` | preset | Messages longer than `confirmMinChars` are refined and confirmed before executing |
+| `confirmMinChars` | `10` | Character threshold for the confirmation gate (0 = every message, max 500) |
 | `strictMode` | preset | Strict mode |
 | `skillRouting` | preset | Semantic capability routing |
+| `skillDisclosure` | preset | Announce each skill used and summarize them on delivery |
 | `clarify` | preset | Ask before acting |
 | `researchClarify` | preset | Mandatory confirmation for research work (requires `clarify`) |
 | `teamPolicy` | preset | Team only for complex work |

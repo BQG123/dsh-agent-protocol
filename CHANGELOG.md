@@ -25,8 +25,11 @@ written on every message, and skill usage is disclosed.
   compaction the turn is treated as a new task.
 - **Skill disclosure** (`skillDisclosure`): every skill call is announced in the reply,
   and delivery lists all skills used with their purpose.
-- **Skill chaining** (`skillChain`): a task that spans two or more capability domains must
-  load every required skill and print a `[Skill chain]` line before acting.
+- **Skill first** (`skillFirst`): whenever a sub-action falls in a skill domain the skill
+  must be loaded and used for that step; the number of skills follows the domains hit.
+- **Deliverable normalization in refinement**: colloquial verbs are mapped to a deliverable
+  form (document / spreadsheet / deck / PDF / image / code / model) and the statement ends
+  with a capability-domain field, so skill matching has something to trigger on.
 
 ### Changed
 

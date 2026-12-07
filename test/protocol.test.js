@@ -355,9 +355,11 @@ test('skill disclosure toggles the announce and summary rules', () => {
   assert.doesNotMatch(off, /未使用技能/)
 })
 
-test('skill chaining is required only when the switch is on', () => {
+test('skill-first routing is required only when the switch is on', () => {
   assert.match(buildText({ preset: 'standard' }), /【技能链】/)
-  assert.doesNotMatch(buildText({ preset: 'standard', skillChain: false }), /【技能链】/)
+  assert.match(buildText({ preset: 'standard' }), /命中几个域就用几个技能/)
+  assert.match(buildText({ preset: 'standard' }), /能力域：/)
+  assert.doesNotMatch(buildText({ preset: 'standard', skillFirst: false }), /【技能链】/)
   assert.doesNotMatch(buildText({ preset: 'lite' }), /【技能链】/)
-  assert.match(buildText({ preset: 'lite', skillChain: true }), /【技能链】/)
+  assert.match(buildText({ preset: 'lite', skillFirst: true }), /【技能链】/)
 })

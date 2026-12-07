@@ -86,7 +86,7 @@ profile patch) and is the base layer under the settings page; changing it takes 
 | `strictMode` | preset | Strict mode |
 | `skillRouting` | preset | Semantic capability routing |
 | `skillDisclosure` | preset | Announce each skill used and summarize them on delivery |
-| `skillChain` | preset | Tasks spanning two or more capability domains must chain the required skills |
+| `skillFirst` | preset | A sub-action inside a skill domain must load and use that skill; the count follows the domains hit |
 | `clarify` | preset | Ask before acting |
 | `researchClarify` | preset | Mandatory confirmation for research work (requires `clarify`) |
 | `teamPolicy` | preset | Team only for complex work |

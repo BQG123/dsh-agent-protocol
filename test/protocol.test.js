@@ -355,6 +355,23 @@ test('skill disclosure toggles the announce and summary rules', () => {
   assert.doesNotMatch(off, /未使用技能/)
 })
 
+test('the confirmation body carries the plan and quick corrections', () => {
+  const text = buildText({ preset: 'standard' })
+  assert.match(text, /交付物：<形态与格式>/)
+  assert.match(text, /能力域：<A、B，或 无>/)
+  assert.match(text, /计划技能：/)
+  assert.match(text, /首步动作：/)
+  assert.match(text, /不要用技能，按你理解做/)
+  assert.doesNotMatch(buildText({ preset: 'standard', confirmGate: false }), /计划技能：/)
+})
+
+test('a mis-hit skill must be disclosed and marked abandoned', () => {
+  const text = buildText({ preset: 'standard' })
+  assert.match(text, /该技能不适用/)
+  assert.match(text, /已弃用/)
+  assert.doesNotMatch(buildText({ preset: 'standard', skillDisclosure: false }), /已弃用/)
+})
+
 test('skill-first routing is required only when the switch is on', () => {
   assert.match(buildText({ preset: 'standard' }), /【技能链】/)
   assert.match(buildText({ preset: 'standard' }), /命中几个域就用几个技能/)

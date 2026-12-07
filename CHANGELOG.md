@@ -20,6 +20,11 @@ written on every message, and skill usage is disclosed.
   two rounds).
 - **`confirmMinChars`** numeric setting, default 10, editable on the plugin page
   (0 confirms every message, capped at 500).
+- **Confirmation plan**: the confirmation body now carries four lines — deliverable,
+  capabilities, planned skills, first action — and offers three quick corrections when the
+  user answers "no" (do not use a skill / wrong deliverable / first step only).
+- **Mis-hit rollback**: a loaded skill that turns out not to apply must be announced and
+  marked "abandoned" in the delivery summary instead of being used silently.
 - **Task line on every message** (`taskLineEveryTurn`): follow-ups write
   `【任务·续】` / `[Task · cont.]` instead of omitting the line; after context
   compaction the turn is treated as a new task.

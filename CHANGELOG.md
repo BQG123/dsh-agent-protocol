@@ -23,6 +23,9 @@ written on every message, and skill usage is disclosed.
 - **Confirmation plan**: the confirmation body now carries four lines — deliverable,
   capabilities, planned skills, first action — and offers three quick corrections when the
   user answers "no" (do not use a skill / wrong deliverable / first step only).
+- **Clarification modes** (`clarifyMode`): `deep` (unlimited rounds), `light` (at most 3),
+  `direct` (one round, then work). Presets map to direct/light/deep and the mode is asked
+  again at the start of every new task, so a per-task choice overrides the default.
 - **User-driven clarification loop**: after each clarification round the rewritten statement
   must be confirmed again; if it is still rejected, the user chooses whether to continue —
   with a clear direction they type the aspects, without one they pick from three offered

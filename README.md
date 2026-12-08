@@ -75,6 +75,7 @@ profile patch) and is the base layer under the settings page; changing it takes 
 |-----|---------|---------|
 | `language` | `zh` | `zh` or `en` — language of the injected text (replies always follow the user) |
 | `preset` | `standard` | Preset, see below |
+| `clarifyMode` | preset | Clarification depth: `deep` (unlimited rounds), `light` (3 rounds), `direct` (1 round, then work) |
 | `sectionOrder` | `150` | Position of the section in the system prompt (any finite number) |
 | `extraRules` | `[]` | Additional rules, an array of strings |
 | `sectionText` | `{}` | Per-section body overrides, keyed by `intro`, `visibility`, `refine`, `confirm`, `strict`, `routes`, `clarify`, `team`, `safety`, `check` |

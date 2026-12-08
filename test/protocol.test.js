@@ -18,14 +18,13 @@ import {
   overridesPath,
   PRESETS,
   resolveOptions,
+  SWITCHES,
   VERSION,
 } from '../lib/index.js'
-
-const SWITCHES = Object.keys(PRESETS.standard)
 const headings = (text) => text.split('\n').filter((line) => line.startsWith('## '))
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 
-/** Every on/off combination of the eight switches. */
+/** Every on/off combination of the boolean switches. */
 function* combinations() {
   for (let mask = 0; mask < 2 ** SWITCHES.length; mask++) {
     yield Object.fromEntries(SWITCHES.map((key, bit) => [key, Boolean(mask & (1 << bit))]))
@@ -312,7 +311,7 @@ test('the client bundle is declared and parses', async () => {
   for (const key of [...source.matchAll(/\bt\("([A-Za-z_]+)"\)/g)].map((match) => match[1])) {
     assert.ok(key in dictionaries.zh, `missing locale key ${key}`)
   }
-  for (const id of Object.keys(PRESETS.standard)) {
+  for (const id of SWITCHES) {
     assert.ok(`sw_${id}` in dictionaries.zh && `sw_${id}_desc` in dictionaries.zh, `missing switch label ${id}`)
   }
 })
@@ -376,6 +375,21 @@ test('a mis-hit skill must be disclosed and marked abandoned', () => {
   assert.match(text, /该技能不适用/)
   assert.match(text, /已弃用/)
   assert.doesNotMatch(buildText({ preset: 'standard', skillDisclosure: false }), /已弃用/)
+})
+
+test('clarification modes map to presets and describe their round limits', () => {
+  assert.equal(resolveOptions({}).clarifyMode, 'light')
+  assert.equal(resolveOptions({ preset: 'lite' }).clarifyMode, 'direct')
+  assert.equal(resolveOptions({ preset: 'strict' }).clarifyMode, 'deep')
+  assert.equal(resolveOptions({ preset: 'lite', clarifyMode: 'deep' }).clarifyMode, 'deep')
+  assert.equal(resolveOptions({ clarifyMode: 'bogus' }).clarifyMode, 'light')
+  const text = buildText({ preset: 'standard' })
+  assert.match(text, /每个新任务的第一个动作/)
+  assert.match(text, /深度追问/)
+  assert.match(text, /轻便追问/)
+  assert.match(text, /直接执行/)
+  assert.match(text, /最多 3 轮/)
+  assert.match(text, /1 轮反问/)
 })
 
 test('skill-first routing is required only when the switch is on', () => {

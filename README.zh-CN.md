@@ -64,6 +64,7 @@
 |---|---|---|
 | `language` | `zh` | `zh` 或 `en`，注入文本的语言（回复语言始终跟随用户） |
 | `preset` | `standard` | 档位，见下表 |
+| `clarifyMode` | 跟随档位 | 追问深度：`deep` 不限轮 / `light` 最多 3 轮 / `direct` 1 轮后开工 |
 | `sectionOrder` | `150` | 该段在系统提示中的排序位置 |
 | `extraRules` | `[]` | 附加规则，字符串数组，每项一条 |
 | `sectionText` | `{}` | 按段覆盖提示词正文，键为 `intro`、`visibility`、`refine`、`confirm`、`strict`、`routes`、`clarify`、`team`、`safety`、`check` |

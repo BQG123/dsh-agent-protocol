@@ -362,6 +362,11 @@ test('the confirmation body carries the plan and quick corrections', () => {
   assert.match(text, /计划技能：/)
   assert.match(text, /首步动作：/)
   assert.match(text, /不要用技能，按你理解做/)
+  assert.match(text, /是否还需要继续反问/)
+  assert.match(text, /否，直接开始工作/)
+  assert.match(text, /是，继续反问/)
+  assert.match(text, /想继续澄清的方面/)
+  assert.match(text, /不设固定上限/)
   assert.doesNotMatch(buildText({ preset: 'standard', confirmGate: false }), /计划技能：/)
 })
 

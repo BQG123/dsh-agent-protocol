@@ -23,9 +23,10 @@ written on every message, and skill usage is disclosed.
 - **Confirmation plan**: the confirmation body now carries four lines — deliverable,
   capabilities, planned skills, first action — and offers three quick corrections when the
   user answers "no" (do not use a skill / wrong deliverable / first step only).
-- **User-driven clarification loop**: after each clarification round ask "do you want
-  another round?" — "no" starts the work immediately; "yes" lets the user name the aspects
-  to dig into and the next round only asks about those. Rounds are user-driven, no fixed cap.
+- **User-driven clarification loop**: after each clarification round the rewritten statement
+  must be confirmed again; if it is still rejected, the user chooses whether to continue —
+  with a clear direction they type the aspects, without one they pick from three offered
+  directions. Rounds have no cap until the user confirms.
 - **Mis-hit rollback**: a loaded skill that turns out not to apply must be announced and
   marked "abandoned" in the delivery summary instead of being used silently.
 - **Task line on every message** (`taskLineEveryTurn`): follow-ups write

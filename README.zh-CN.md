@@ -70,6 +70,7 @@
 | `sectionText` | `{}` | 按段覆盖提示词正文，键为 `intro`、`visibility`、`refine`、`confirm`、`strict`、`routes`、`clarify`、`team`、`safety`、`check` |
 | `taskLine` | 跟随档位 | 首条回复的【任务】行 |
 | `taskLineEveryTurn` | 跟随档位 | 每条消息都写【任务】行，续聊写【任务·续】 |
+| `askModeEveryTask` | 跟随档位 | 每个新任务先询问追问档位；关闭后按配置默认档位执行 |
 | `refine` | 跟随档位 | 一次精炼 |
 | `confirmGate` | 跟随档位 | 超过 `confirmMinChars` 的消息先精炼并交用户确认再执行 |
 | `confirmMinChars` | `10` | 任务确认的字数阈值（0=所有消息都确认，上限 500） |

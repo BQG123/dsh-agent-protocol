@@ -390,6 +390,13 @@ test('clarification modes map to presets and describe their round limits', () =>
   assert.match(text, /直接执行/)
   assert.match(text, /最多 3 轮/)
   assert.match(text, /1 轮反问/)
+  assert.match(text, /先做一次任务确认/)
+  assert.match(text, /每个新任务的第一个动作/)
+  const fixed = buildText({ preset: 'standard', askModeEveryTask: false })
+  assert.match(fixed, /按配置的默认档位/)
+  assert.doesNotMatch(fixed, /每个新任务的第一个动作/)
+  assert.equal(resolveOptions({ preset: 'standard' }).askModeEveryTask, true)
+  assert.equal(resolveOptions({ preset: 'lite' }).askModeEveryTask, false)
 })
 
 test('skill-first routing is required only when the switch is on', () => {

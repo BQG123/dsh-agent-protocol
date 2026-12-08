@@ -81,6 +81,7 @@ profile patch) and is the base layer under the settings page; changing it takes 
 | `sectionText` | `{}` | Per-section body overrides, keyed by `intro`, `visibility`, `refine`, `confirm`, `strict`, `routes`, `clarify`, `team`, `safety`, `check` |
 | `taskLine` | preset | `[Task]` line on the first reply |
 | `taskLineEveryTurn` | preset | `[Task]` on every message; follow-ups use `[Task · cont.]` |
+| `askModeEveryTask` | preset | Ask deep/light/direct at the start of every new task; off uses the configured default |
 | `refine` | preset | One-pass request refinement |
 | `confirmGate` | preset | Messages longer than `confirmMinChars` are refined and confirmed before executing |
 | `confirmMinChars` | `10` | Character threshold for the confirmation gate (0 = every message, max 500) |

@@ -19,6 +19,7 @@
 |---|---|---|
 | 可见性 | `taskLine` | 新任务的**第一条**回复首行写【任务】行（15–40 字）；追问、后续回复、简短问答不写。未确认的前提单列【假设】行（常驻） |
 | 一次精炼 | `refine` | 把口语压成一句任务陈述，即执行指令，不再写第二版 |
+| 任务确认 | `confirmGate` | 用户消息超过 `confirmMinChars` 字时，先精炼并把结果交用户确认，确认后才执行；选「否」则反问 1–3 个问题并改写（轻便模式 3 轮，深度不限） |
 | 严格模式 | `strictMode` | 约束 ≥3 条、跨 ≥2 子系统或约 ≥5 个文件、不可逆、>10 分钟、或明确要求严谨 → 约束清单 + 逐条验收；未触发时不输出清单 |
 | 能力路由 | `skillRouting` | 按能力语义匹配技能与工具，命中先加载再执行，可串联 |
 | 先问后做 | `clarify` | 五类触发才问，一次问完、最多 3 问、带选项与推荐；能查到的、可逆且代价小的、用户已说“直接做”的不问；子智能体/后台任务不提问，改写【假设】 |
@@ -63,13 +64,20 @@
 |---|---|---|
 | `language` | `zh` | `zh` 或 `en`，注入文本的语言（回复语言始终跟随用户） |
 | `preset` | `standard` | 档位，见下表 |
+| `clarifyMode` | 跟随档位 | 追问深度：`deep` 不限轮 / `light` 最多 3 轮 / `direct` 一次确认后直接开工，不反问 |
 | `sectionOrder` | `150` | 该段在系统提示中的排序位置 |
 | `extraRules` | `[]` | 附加规则，字符串数组，每项一条 |
-| `sectionText` | `{}` | 按段覆盖提示词正文，键为 `intro`、`visibility`、`refine`、`strict`、`routes`、`clarify`、`team`、`safety`、`check` |
+| `sectionText` | `{}` | 按段覆盖提示词正文，键为 `intro`、`visibility`、`refine`、`confirm`、`strict`、`routes`、`clarify`、`team`、`safety`、`check` |
 | `taskLine` | 跟随档位 | 首条回复的【任务】行 |
+| `taskLineEveryTurn` | 跟随档位 | 每条消息都写【任务】行，续聊写【任务·续】 |
+| `askModeEveryTask` | 跟随档位 | 每个新任务先询问追问档位；关闭后按配置默认档位执行 |
 | `refine` | 跟随档位 | 一次精炼 |
+| `confirmGate` | 跟随档位 | 超过 `confirmMinChars` 的消息先精炼并交用户确认再执行 |
+| `confirmMinChars` | `10` | 任务确认的字数阈值（0=所有消息都确认，上限 500） |
 | `strictMode` | 跟随档位 | 严格模式 |
 | `skillRouting` | 跟随档位 | 能力路由 |
+| `skillDisclosure` | 跟随档位 | 调用技能后声明，交付时汇总 |
+| `skillFirst` | 跟随档位 | 子动作命中技能域时必须加载并调用该技能，数量随命中数而定 |
 | `clarify` | 跟随档位 | 先问后做 |
 | `researchClarify` | 跟随档位 | 科研任务开工前确认（需 `clarify` 开启） |
 | `teamPolicy` | 跟随档位 | 仅复杂任务建队 |

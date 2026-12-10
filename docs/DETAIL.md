@@ -187,9 +187,8 @@ a new task, only strict-mode tasks pay for the list, and the self-check is silen
 **Still too many questions?** Turn `researchClarify` off, or use `preset: lite`. Saying
 "just do it" in the conversation also stops further questions.
 
-**Can I disable one section?** Yes — eight switches and three presets, on the Work
-protocol page in the sidebar; saving applies immediately. Efficiency & safety and the `[Assumption]`
-line have no switch.
+**Can I disable one section?** Yes — the switches and three presets on the Work
+protocol page in the sidebar; saving applies immediately.
 
 **Does it work in English?** Yes: `language: en` swaps the whole protocol text. The
 reply language always follows the user regardless of this setting.

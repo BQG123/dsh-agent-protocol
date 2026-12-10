@@ -58,10 +58,8 @@ account. What the market actually consumes:
   commit-pinned codeload tarball), so a GitHub-only plugin is installable — it just
   does not get npm's version-driven update path, and its card is shown as
   GitHub-only.
-- **Being listed at all** depends on the curated catalog in
-  [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin),
-  shipped as `dsh-plugin-catalog/index.json`. Getting in means opening a PR there —
-  a GitHub *account*, not a repository of your own.
+- **Being listed at all** means a PR against the curated catalog (§3) — a GitHub
+  *account*, not a repository of your own.
 
 | You want | `npm publish` | your own repo | catalog PR |
 |---|---|---|---|
@@ -80,9 +78,8 @@ version already points at a live repository.
       (`npm view dsh-agent-protocol version` → 404 means the name is free)
 - [ ] `CHANGELOG.md` has an entry for that version
 - [ ] `npm test` passes
-- [ ] payload is right: `pnpm pack --dry-run` (or `npm pack --dry-run`) lists
-      `lib/`, `cordis.patch.yml`, `locale/*.json`, `docs/`, `icon.svg`,
-      `README.md`, `README.zh-CN.md`, `CHANGELOG.md`, `LICENSE` — and nothing else
+- [ ] payload is right: `pnpm pack --dry-run` (or `npm pack --dry-run`) matches the
+      `files` list in `package.json` — that list is the single source of truth
 - [ ] `engines.dsh` matches the DSH version actually tested
 - [ ] installed locally and verified: Settings → Plugins shows the `agent-protocol`
       row, and a **new** session's system prompt carries the protocol text
@@ -167,8 +164,6 @@ fresh JS module generation.
 ## 5. Safety checklist before publishing
 
 - [ ] no credentials, tokens, absolute local paths or personal data in the payload
-- [ ] `pnpm pack --dry-run` output matches the intended file list
 - [ ] icon and preview are original or licence-compatible; no fonts, scripts or
       remote resources inside the SVGs
 - [ ] `README` examples still run (install, config keys)
-- [ ] local install verified end-to-end in a fresh session

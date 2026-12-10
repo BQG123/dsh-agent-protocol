@@ -3,9 +3,8 @@
 # profile patch).
 #
 # `preset` decides the section switches: lite | standard | strict.
-# To override one switch, add it here explicitly, e.g. `taskLine: false`:
-#   taskLine, refine, strictMode, skillRouting, clarify, researchClarify,
-#   teamPolicy, deliveryCheck
+# To override one switch, add it here explicitly, e.g. `taskLine: false`;
+# the authoritative switch list is `SWITCHES` in lib/protocol.js.
 - insert:
     - id: agent-protocol
       name: dsh-agent-protocol

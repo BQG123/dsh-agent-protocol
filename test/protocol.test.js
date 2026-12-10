@@ -18,14 +18,13 @@ import {
   overridesPath,
   PRESETS,
   resolveOptions,
+  SWITCHES,
   VERSION,
 } from '../lib/index.js'
-
-const SWITCHES = Object.keys(PRESETS.standard)
 const headings = (text) => text.split('\n').filter((line) => line.startsWith('## '))
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 
-/** Every on/off combination of the eight switches. */
+/** Every on/off combination of the boolean switches. */
 function* combinations() {
   for (let mask = 0; mask < 2 ** SWITCHES.length; mask++) {
     yield Object.fromEntries(SWITCHES.map((key, bit) => [key, Boolean(mask & (1 << bit))]))
@@ -67,11 +66,11 @@ test('assumption line stays defined when the task line is off', () => {
 })
 
 test('task line is written once per task and the skill line does not depend on it', () => {
-  assert.match(buildText(), /每项任务只写一次/)
-  assert.match(buildText(), /最后交付结果的回复/)
-  assert.match(buildText({ taskLine: false }), /单列一行「【技能】/)
-  assert.match(buildText({ language: 'en' }), /the final delivery/)
-  assert.doesNotMatch(buildText({ skillRouting: false }), /【技能】</)
+  assert.match(buildText({ taskLineEveryTurn: false }), /每项任务只写一次/)
+  assert.match(buildText(), /每条用户消息后的第一条回复/)
+  assert.match(buildText({ taskLine: false }), /「【技能】<名称>/)
+  assert.match(buildText({ language: 'en' }), /[Task · cont.]/)
+  assert.doesNotMatch(buildText({ skillDisclosure: false }), /【技能】</)
 })
 
 test('strict mode is its own section and does not depend on refine', () => {
@@ -96,7 +95,7 @@ test('clarification tells an agent with no user to proceed on assumptions', () =
 test('clarification forbids re-asking what was already answered', () => {
   const zh = buildText()
   assert.match(zh, /提问前先看对话历史/)
-  assert.match(zh, /最多集中问一轮/)
+  assert.match(zh, /追问轮数以所选档位为准/)
   assert.ok(zh.indexOf('提问前先看对话历史') < zh.indexOf('必须先问'), 'the history guard comes before the triggers')
   assert.match(buildText({ language: 'en' }), /never ask it again/)
 })
@@ -193,7 +192,7 @@ test('apply registers exactly one section, through ctx.effect when available', (
 test('section text can be overridden per section and restored', () => {
   const custom = buildText({ sectionText: { clarify: '- 只问一次。\n- 用 {{x}} 也不会炸', intro: '自定义开场。' } })
   assert.match(custom, /\n\n自定义开场。\n\n## 1\./)
-  assert.match(custom, /## 5\. 先问后做\n- 只问一次。\n- 用 \{ \{x\} \} 也不会炸\n\n## 6\./)
+  assert.match(custom, /## 6\. 先问后做\n- 只问一次。\n- 用 \{ \{x\} \} 也不会炸\n\n## 7\./)
   assert.doesNotMatch(custom, /提问前先看对话历史/)
   assert.equal(buildText({ sectionText: { clarify: '   ', nonsense: 'x' } }), buildText())
 
@@ -231,8 +230,8 @@ test('the store round-trips and treats a missing or broken file as empty', () =>
   } finally {
     cleanup()
   }
-  assert.match(overridesPath({ DSH_HOME: '/tmp/x' }), /^\/tmp\/x\/agent-protocol\/overrides\.json$/)
-  assert.match(overridesPath({ DSH_HOME: '  ' }), /\.dsh\/agent-protocol\/overrides\.json$/)
+  assert.equal(overridesPath({ DSH_HOME: '/tmp/x' }), join('/tmp/x', 'agent-protocol', 'overrides.json'))
+  assert.ok(overridesPath({ DSH_HOME: '  ' }).endsWith(join('.dsh', 'agent-protocol', 'overrides.json')))
 })
 
 test('routes preview a draft without saving, then save and reset swap the live text', async () => {
@@ -281,7 +280,7 @@ test('describeState reports the base layer separately from the effective options
   assert.equal(state.base.preset, 'strict')
   assert.equal(state.options.preset, 'lite')
   assert.equal(state.intro.overridden, false)
-  assert.equal(state.sections.length, 8)
+  assert.equal(state.sections.length, 9)
 })
 
 test('the client bundle is declared and parses', async () => {
@@ -312,7 +311,7 @@ test('the client bundle is declared and parses', async () => {
   for (const key of [...source.matchAll(/\bt\("([A-Za-z_]+)"\)/g)].map((match) => match[1])) {
     assert.ok(key in dictionaries.zh, `missing locale key ${key}`)
   }
-  for (const id of Object.keys(PRESETS.standard)) {
+  for (const id of SWITCHES) {
     assert.ok(`sw_${id}` in dictionaries.zh && `sw_${id}_desc` in dictionaries.zh, `missing switch label ${id}`)
   }
 })
@@ -325,4 +324,87 @@ test('bundle patch and READMEs document every config key', () => {
   }
   const patch = read('../cordis.patch.yml')
   for (const key of ['language', 'preset', 'sectionOrder']) assert.match(patch, new RegExp(`^\\s+${key}:`, 'm'))
+})
+test('confirmation gate respects the character threshold', () => {
+  const text = buildText({ preset: 'standard' })
+  assert.match(text, /## \d+\. 任务确认/)
+  assert.match(text, /超过 10 个字/)
+  assert.doesNotMatch(buildText({ preset: 'standard', confirmGate: false }), /任务确认/)
+  assert.match(buildText({ preset: 'standard', confirmMinChars: 25 }), /超过 25 个字/)
+  assert.match(buildText({ preset: 'standard', confirmMinChars: 0 }), /超过 0 个字/)
+  assert.equal(resolveOptions({ confirmMinChars: -3 }).confirmMinChars, 0)
+  assert.equal(resolveOptions({ confirmMinChars: 9999 }).confirmMinChars, 500)
+  assert.equal(resolveOptions({ confirmMinChars: 'x' }).confirmMinChars, 10)
+  assert.equal(resolveOptions({ confirmMinChars: '12' }).confirmMinChars, 12)
+})
+
+test('task line variant follows taskLineEveryTurn', () => {
+  assert.match(buildText({ preset: 'standard' }), /每条用户消息后的第一条回复/)
+  assert.match(buildText({ preset: 'standard', taskLineEveryTurn: false }), /每项任务只写一次/)
+  assert.match(buildText({ preset: 'lite', taskLine: true }), /每项任务只写一次/)
+})
+
+test('skill disclosure toggles the announce and summary rules', () => {
+  const on = buildText({ preset: 'standard' })
+  assert.match(on, /【技能】<名称>/)
+  assert.match(on, /【技能·用】/)
+  assert.match(on, /未使用技能/)
+  const off = buildText({ preset: 'standard', skillDisclosure: false })
+  assert.doesNotMatch(off, /【技能】<名称>/)
+  assert.doesNotMatch(off, /未使用技能/)
+})
+
+test('the confirmation body carries the plan and quick corrections', () => {
+  const text = buildText({ preset: 'standard' })
+  assert.match(text, /交付物：<形态与格式>/)
+  assert.match(text, /能力域：<A、B，或 无>/)
+  assert.match(text, /计划技能：/)
+  assert.match(text, /首步动作：/)
+  assert.match(text, /不要用技能，按你理解做/)
+  assert.match(text, /是否还需要继续反问/)
+  assert.match(text, /分支一/)
+  assert.match(text, /自定义输入/)
+  assert.match(text, /三个可选的反问方向/)
+  assert.match(text, /不设上限/)
+  assert.match(text, /不要立刻重复提问/)
+  assert.match(text, /再次呈现任务陈述与四行计划/)
+  assert.doesNotMatch(buildText({ preset: 'standard', confirmGate: false }), /计划技能：/)
+})
+
+test('a mis-hit skill must be disclosed and marked abandoned', () => {
+  const text = buildText({ preset: 'standard' })
+  assert.match(text, /该技能不适用/)
+  assert.match(text, /已弃用/)
+  assert.doesNotMatch(buildText({ preset: 'standard', skillDisclosure: false }), /已弃用/)
+})
+
+test('clarification modes map to presets and describe their round limits', () => {
+  assert.equal(resolveOptions({}).clarifyMode, 'light')
+  assert.equal(resolveOptions({ preset: 'lite' }).clarifyMode, 'direct')
+  assert.equal(resolveOptions({ preset: 'strict' }).clarifyMode, 'deep')
+  assert.equal(resolveOptions({ preset: 'lite', clarifyMode: 'deep' }).clarifyMode, 'deep')
+  assert.equal(resolveOptions({ clarifyMode: 'bogus' }).clarifyMode, 'light')
+  const text = buildText({ preset: 'standard' })
+  assert.match(text, /每个新任务的第一个动作/)
+  assert.match(text, /深度追问/)
+  assert.match(text, /轻便追问/)
+  assert.match(text, /直接执行/)
+  assert.match(text, /最多 3 轮/)
+  assert.match(text, /不再反问/)
+  assert.match(text, /只做一次任务确认/)
+  assert.match(text, /每个新任务的第一个动作/)
+  const fixed = buildText({ preset: 'standard', askModeEveryTask: false })
+  assert.match(fixed, /按配置的默认档位/)
+  assert.doesNotMatch(fixed, /每个新任务的第一个动作/)
+  assert.equal(resolveOptions({ preset: 'standard' }).askModeEveryTask, true)
+  assert.equal(resolveOptions({ preset: 'lite' }).askModeEveryTask, false)
+})
+
+test('skill-first routing is required only when the switch is on', () => {
+  assert.match(buildText({ preset: 'standard' }), /【技能链】/)
+  assert.match(buildText({ preset: 'standard' }), /命中几个域就用几个技能/)
+  assert.match(buildText({ preset: 'standard' }), /能力域：/)
+  assert.doesNotMatch(buildText({ preset: 'standard', skillFirst: false }), /【技能链】/)
+  assert.doesNotMatch(buildText({ preset: 'lite' }), /【技能链】/)
+  assert.match(buildText({ preset: 'lite', skillFirst: true }), /【技能链】/)
 })

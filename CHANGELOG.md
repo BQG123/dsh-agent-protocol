@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-10
+
+Same code as 0.3.0. Republished because npm's staged publishing left 0.3.0
+awaiting an approval that a bypass-2FA token could not perform; 0.3.1 is the
+first version actually available on npm.
+
 ## [0.3.0] - 2026-12-10
 
 Behaviour change: long messages are now confirmed before work starts, the task line is
@@ -141,7 +147,8 @@ goal of this release is less friction — fewer forced questions, less visible c
 - Marketplace metadata (`locale/zh.json`, `locale/en.json`), icon and preview assets.
 - Documentation: `README.md`, `README.zh-CN.md`, `docs/DETAIL.md`, `docs/DETAIL.zh.md`.
 
-[Unreleased]: https://github.com/BQG123/dsh-agent-protocol/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/BQG123/dsh-agent-protocol/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/BQG123/dsh-agent-protocol/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/BQG123/dsh-agent-protocol/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/BQG123/dsh-agent-protocol/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/BQG123/dsh-agent-protocol/releases/tag/v0.1.0

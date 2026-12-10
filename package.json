@@ -1,6 +1,6 @@
 {
   "name": "dsh-agent-protocol",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Portable work protocol for DSH agents: task line, single-pass request refinement, skill routing, low-friction clarification, strict mode, delivery self-check — with presets and a settings page for switches and prompt wording.",
   "type": "module",
   "main": "./lib/index.js",

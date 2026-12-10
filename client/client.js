@@ -231,33 +231,29 @@ window.__ModuleLoader__.load({ id: "dsh-agent-protocol", factory: (require) => {
 .dap-sec-name { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dap-sec-off .dap-sec-name { color: var(--dsw-alias-label-secondary); }
 .dap-sec-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
-.dap-textarea {
+.dap-textarea,
+.dap-input {
 	box-sizing: border-box;
+	background: var(--dsw-alias-bg-base, transparent);
+	color: var(--dsw-alias-label-primary);
+	border: 1px solid var(--dsw-alias-border-l2);
+	border-radius: 6px;
+	font-size: 12px;
+	outline: none;
+}
+.dap-textarea {
 	width: 100%;
 	min-height: 96px;
 	resize: vertical;
-	background: var(--dsw-alias-bg-base, transparent);
-	color: var(--dsw-alias-label-primary);
-	border: 1px solid var(--dsw-alias-border-l2);
-	border-radius: 6px;
 	padding: 8px 10px;
 	font-family: var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace);
-	font-size: 12px;
 	line-height: 1.6;
-	outline: none;
+}
+.dap-input {
+	width: 120px;
+	padding: 6px 10px;
 }
 .dap-textarea:focus { border-color: var(--dsw-alias-button-primary-fill, #2563eb); }
-.dap-input {
-	box-sizing: border-box;
-	width: 120px;
-	background: var(--dsw-alias-bg-base, transparent);
-	color: var(--dsw-alias-label-primary);
-	border: 1px solid var(--dsw-alias-border-l2);
-	border-radius: 6px;
-	padding: 6px 10px;
-	font-size: 12px;
-	outline: none;
-}
 .dap-input:focus { border-color: var(--dsw-alias-button-primary-fill, #2563eb); }
 .dap-sec-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .dap-count { color: var(--dsw-alias-label-secondary); font-size: 11px; font-variant-numeric: tabular-nums; margin-left: auto; }
@@ -323,7 +319,7 @@ window.__ModuleLoader__.load({ id: "dsh-agent-protocol", factory: (require) => {
 		modeDeep: "深度追问",
 		modeLight: "轻便追问",
 		modeDirect: "直接执行",
-		clarifyModeHint: "深度：反问不限轮；轻便：最多 3 轮；直接：1 轮后开工。每个新任务开始时会再问一次。",
+		clarifyModeHint: "深度：反问不限轮；轻便：最多 3 轮；直接：一次确认后直接开工，不反问。每个新任务开始时会再问一次。",
 		fieldLanguage: "文本语言",
 		presetLite: "轻量",
 		presetStandard: "标准",
@@ -417,7 +413,7 @@ window.__ModuleLoader__.load({ id: "dsh-agent-protocol", factory: (require) => {
 		modeDeep: "Deep",
 		modeLight: "Light",
 		modeDirect: "Direct",
-		clarifyModeHint: "Deep: unlimited rounds; Light: at most 3; Direct: one round then work. Asked again at the start of every new task.",
+		clarifyModeHint: "Deep: unlimited rounds; Light: at most 3; Direct: confirm once, no clarification questions. Asked again at the start of every new task.",
 		fieldLanguage: "Text language",
 		presetLite: "Lite",
 		presetStandard: "Standard",

@@ -6,7 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.3.0] - 2026-12-07
+## [0.3.0] - 2026-12-10
 
 Behaviour change: long messages are now confirmed before work starts, the task line is
 written on every message, and skill usage is disclosed.
@@ -48,6 +48,26 @@ written on every message, and skill usage is disclosed.
 - New `confirm` protocol section, rendered between "refine" and "strict mode".
 - `lite` preset keeps confirmation and per-task task lines off; `standard` and
   `strict` enable all three new switches.
+
+- **Direct mode no longer asks clarification questions**: exactly one task confirmation,
+  then work; if the user rejects it, the statement is rewritten from their one-line
+  correction and work starts without a second confirmation.
+- Removed repeated wording: the round limits restated in `confirm.loop`, the delivery
+  self-check restated in `routes.selfcheck`, the switch list copied into
+  `cordis.patch.yml`, the third "no switch" note in `docs/DETAIL*.md`, two checklist
+  items in `PUBLISH.md` that already sat in the preflight list, and the duplicated
+  form-control declarations in `client/client.js`.
+
+### Fixed
+
+- The configured `clarifyMode` is now written into the injected text ("本次默认：X" /
+  "configured default (X)"); it was resolved before but never rendered, so every mode
+  produced identical text and the model had no way to know the default.
+- The README task-confirmation row said "max 2 rounds"; light mode allows 3 and deep is
+  unlimited.
+- The `PUBLISH.md` payload checklist had drifted from `package.json` `files` (it missed
+  `client/`); it now points at that list as the single source.
+- `docs/DETAIL*.md` said "eight switches"; the count no longer matched the code.
 
 ## [0.2.0] - 2026-11-22
 

@@ -12,7 +12,7 @@ that variance by giving every agent in the profile the *same* written protocol:
 what to show first, how to compress a vague request, when to load a skill, when to
 ask instead of guessing, and what to check before saying "done".
 
-It adds one system-prompt section, no tools, no network. It ships a settings page for picking the preset, switching sections, rewriting the wording and previewing the exact injected text.
+It adds one system-prompt section, no tools, no network.
 
 ## What it injects
 
@@ -23,7 +23,7 @@ one off and the rest renumber.
 |---------|--------|--------|
 | Visibility | `taskLine` | The **first** reply to a new task starts with a `[Task]` line; follow-ups, later replies and short answers do not. Unconfirmed premises go on an `[Assumption]` line (always on) |
 | Refine once | `refine` | Colloquial requests are compressed into one task statement that becomes the execution instruction — no second rewrite |
-| Task confirmation | `confirmGate` | User messages longer than `confirmMinChars` are refined, shown to the user, and executed only after confirmation; "no" triggers 1–3 questions and a rewrite (max 2 rounds) |
+| Task confirmation | `confirmGate` | User messages longer than `confirmMinChars` are refined, shown to the user, and executed only after confirmation; "no" triggers 1–3 questions and a rewrite (3 rounds in light mode, unlimited in deep) |
 | Strict mode | `strictMode` | ≥3 constraints, ≥2 subsystems or about ≥5 files, irreversible work, >10 min, or an explicit "be rigorous" → constraint list + per-item acceptance. No list when not triggered |
 | Capability routing | `skillRouting` | Requests are matched semantically against available skills and tools, loaded before acting, chained when useful |
 | Ask before acting | `clarify` | Five triggers; all questions at once, at most 3, with options and a recommendation. Never ask what can be looked up, what is reversible and cheap, or after "just do it". Subagents and background runs do not ask — they proceed on `[Assumption]`s |
@@ -75,7 +75,7 @@ profile patch) and is the base layer under the settings page; changing it takes 
 |-----|---------|---------|
 | `language` | `zh` | `zh` or `en` — language of the injected text (replies always follow the user) |
 | `preset` | `standard` | Preset, see below |
-| `clarifyMode` | preset | Clarification depth: `deep` (unlimited rounds), `light` (3 rounds), `direct` (1 round, then work) |
+| `clarifyMode` | preset | Clarification depth: `deep` (unlimited rounds), `light` (3 rounds), `direct` (confirm once, no clarification questions) |
 | `sectionOrder` | `150` | Position of the section in the system prompt (any finite number) |
 | `extraRules` | `[]` | Additional rules, an array of strings |
 | `sectionText` | `{}` | Per-section body overrides, keyed by `intro`, `visibility`, `refine`, `confirm`, `strict`, `routes`, `clarify`, `team`, `safety`, `check` |
